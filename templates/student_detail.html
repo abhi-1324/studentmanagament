@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Student Details - Student Management System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <h2>Student Details</h2>
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ student.first_name }} {{ student.last_name }} ({{ student.student_id }})</h5>
+                <p class="card-text"><strong>Email:</strong> {{ student.email }}</p>
+                <p class="card-text"><strong>Phone:</strong> {{ student.phone or 'N/A' }}</p>
+                <p class="card-text"><strong>Date of Birth:</strong> {{ student.date_of_birth or 'N/A' }}</p>
+                <p class="card-text"><strong>Gender:</strong> {{ student.gender or 'N/A' }}</p>
+                <p class="card-text"><strong>Class:</strong> {{ student.class_name or 'N/A' }}</p>
+                <p class="card-text"><strong>Section:</strong> {{ student.section or 'N/A' }}</p>
+                <p class="card-text"><strong>Address:</strong> {{ student.address or 'N/A' }}</p>
+                <p class="card-text"><strong>Enrollment Date:</strong> {{ student.enrollment_date }}</p>
+                <a href="{{ url_for('edit_student', id=student.id) }}" class="btn btn-warning">Edit</a>
+                <a href="{{ url_for('view_students') }}" class="btn btn-secondary">Back</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

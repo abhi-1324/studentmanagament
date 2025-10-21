@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="jumbotron bg-light p-5 rounded-3">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Welcome to Student Management System</h1>
+        <p class="col-md-8 fs-4">Manage student records efficiently with our easy-to-use web application.</p>
+        <div class="row mt-4">
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">View Students</h5>
+                        <p class="card-text">Browse and search through all student records.</p>
+                        <a href="{{ url_for('view_students') }}" class="btn btn-primary">View All Students</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-user-plus fa-3x text-success mb-3"></i>
+                        <h5 class="card-title">Add Student</h5>
+                        <p class="card-text">Register new students to the system.</p>
+                        <a href="{{ url_for('add_student') }}" class="btn btn-success">Add New Student</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
